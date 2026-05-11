@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h1 class="section-title">Новости</h1>
+        <p class="section-lead">Все опубликованные новости из VK.</p>
+        <div class="section-actions">
+          <a class="btn btn-sm btn-outline-dark" href="{% url 'home' %}#news" data-nav="anchor">Назад на главную</a>
+        </div>
+      </div>
+
+      {% if news %}
+        <div class="news-grid">
+          {% for post in news %}
+            <article class="news-card">
+              <div class="news-media">
+                {% if post.image_url %}
+                  {% if "userapi.com" in post.image_url or "vkuserphoto.ru" in post.image_url %}
+                    <img class="news-image" src="{% url 'vk_media_proxy' %}?url={{ post.image_url|urlencode }}" alt="" loading="lazy">
+                  {% else %}
+                    <img class="news-image" src="{{ post.image_url }}" alt="" loading="lazy">
+                  {% endif %}
+                  {% if post.attachment_type == "video" %}
+                    <div class="news-play" aria-hidden="true"></div>
+                  {% endif %}
+                {% else %}
+                  <div class="news-fallback" aria-hidden="true"></div>
+                {% endif %}
+              </div>
+              <div class="news-body">
+                <div class="news-date">{{ post.post_date|date:"d.m.Y" }}</div>
+                <div class="news-text">
+                  {% if post.short_text %}
+                    {{ post.short_text }}
+                  {% else %}
+                    Без текста
+                  {% endif %}
+                </div>
+                <div class="news-actions">
+                  <a class="btn btn-sm btn-primary" href="{{ post.post_url }}" target="_blank" rel="noopener noreferrer">Подробнее</a>
+                  {% if post.video_url %}
+                    <a class="btn btn-sm btn-ghost" href="{{ post.video_url }}" target="_blank" rel="noopener noreferrer">Видео</a>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+
+        {% if is_paginated %}
+          <nav class="pagination" aria-label="Навигация по страницам">
+            {% if page_obj.has_previous %}
+              <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Назад</a>
+            {% else %}
+              <span class="page-link is-disabled">Назад</span>
+            {% endif %}
+
+            <span class="page-info">Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+
+            {% if page_obj.has_next %}
+              <a class="page-link" href="?page={{ page_obj.next_page_number }}">Вперёд</a>
+            {% else %}
+              <span class="page-link is-disabled">Вперёд</span>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <div class="empty">
+          <div class="empty-title">Пока нет новостей</div>
+          <div class="empty-text">Запустите импорт из VK или подключите Callback API.</div>
+          <a class="btn btn-primary" href="{{ external_vk_url }}" target="_blank" rel="noopener noreferrer">Открыть VK</a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

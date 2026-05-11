@@ -99,6 +99,9 @@
       <div class="section-head">
         <h2 class="section-title">Последние новости</h2>
         <p class="section-lead">Обновляется из VK автоматически. Если VK временно недоступен — показываем уже сохранённые записи.</p>
+        <div class="section-actions">
+          <a class="btn btn-sm btn-outline-dark" href="{% url 'news_list' %}">Смотреть все новости</a>
+        </div>
       </div>
 
       {% if news %}
@@ -107,7 +110,11 @@
             <article class="news-card">
               <div class="news-media">
                 {% if post.image_url %}
-                  <img class="news-image" src="{{ post.image_url }}" alt="">
+                  {% if "userapi.com" in post.image_url or "vkuserphoto.ru" in post.image_url %}
+                    <img class="news-image" src="{% url 'vk_media_proxy' %}?url={{ post.image_url|urlencode }}" alt="" loading="lazy">
+                  {% else %}
+                    <img class="news-image" src="{{ post.image_url }}" alt="" loading="lazy">
+                  {% endif %}
                   {% if post.attachment_type == "video" %}
                     <div class="news-play" aria-hidden="true"></div>
                   {% endif %}
@@ -125,7 +132,7 @@
                   {% endif %}
                 </div>
                 <div class="news-actions">
-                  <a class="btn btn-sm" href="{{ post.post_url }}" target="_blank" rel="noopener noreferrer">Подробнее</a>
+                  <a class="btn btn-sm btn-primary" href="{{ post.post_url }}" target="_blank" rel="noopener noreferrer">Подробнее</a>
                   {% if post.video_url %}
                     <a class="btn btn-sm btn-ghost" href="{{ post.video_url }}" target="_blank" rel="noopener noreferrer">Видео</a>
                   {% endif %}

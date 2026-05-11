@@ -1,10 +1,11 @@
 import json
 
 from django.conf import settings
+from django.http import Http404
 from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseForbidden
-from django.utils.decorators import method_decorator
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
+from django.views.generic import ListView
 from django.views.generic import TemplateView
 
 from .models import SiteSettings, VKNewsPost
@@ -37,6 +38,20 @@ class HomeView(TemplateView):
             }
         )
         return context
+
+
+class NewsListView(ListView):
+    template_name = "main/news_list.html"
+    model = VKNewsPost
+    paginate_by = 12
+    context_object_name = "news"
+
+    def get_queryset(self):
+        return (
+            VKNewsPost.objects.filter(is_published=True)
+            .only("post_date", "short_text", "post_url", "image_url", "video_url", "attachment_type")
+            .order_by("-post_date")
+        )
 
 
 @csrf_exempt
@@ -86,3 +101,35 @@ def vk_callback(request):
         return HttpResponse("ok")
 
     return HttpResponse("ok")
+
+
+def vk_media_proxy(request):
+    import urllib.parse
+
+    import requests
+
+    raw = request.GET.get("url", "")
+    if not raw:
+        raise Http404
+    url = urllib.parse.unquote(raw).strip()
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme not in {"http", "https"}:
+        raise Http404
+    host = (parsed.hostname or "").lower()
+    if not (host.endswith(".userapi.com") or host.endswith(".vkuserphoto.ru")):
+        raise Http404
+    if not any(parsed.path.lower().endswith(ext) for ext in (".jpg", ".jpeg", ".png", ".webp", ".gif")):
+        raise Http404
+
+    try:
+        r = requests.get(url, stream=True, timeout=12)
+    except requests.RequestException:
+        raise Http404
+    if r.status_code >= 400:
+        raise Http404
+
+    content_type = r.headers.get("Content-Type", "image/jpeg")
+    resp = HttpResponse(r.content, content_type=content_type)
+    resp["Cache-Control"] = "public, max-age=86400"
+    resp["X-Content-Type-Options"] = "nosniff"
+    return resp

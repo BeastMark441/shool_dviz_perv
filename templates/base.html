@@ -1,0 +1,61 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ site_name }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ site_description }}{% endblock %}">
+    <meta property="og:title" content="{{ site_name }}">
+    <meta property="og:description" content="{{ site_description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{% static 'favicon.svg' %}">
+    <meta name="theme-color" content="#e6002d">
+    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="На главную">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">Первые</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle-label">Меню</span>
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+          <a class="nav-link" href="#about" data-nav="anchor">О нас</a>
+          <a class="nav-link" href="#news" data-nav="anchor">Новости</a>
+          <a class="nav-link nav-link-accent" href="{{ external_wzmn_url }}" target="_blank" rel="noopener noreferrer">Вжухман</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <div class="footer-title">{{ site_name }}</div>
+          <div class="footer-note">Новости берутся из VK: <a href="{{ external_vk_url }}" target="_blank" rel="noopener noreferrer">vk.com/bpzbk</a></div>
+        </div>
+        <div class="footer-right">
+          <a class="footer-link" href="#top" data-nav="anchor">Наверх</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}" defer></script>
+  </body>
+</html>

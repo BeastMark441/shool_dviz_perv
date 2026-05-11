@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-banner">
+        <div class="hero-overlay">
+          <div class="hero-copy">
+            <h1 class="hero-title">{{ about.title }}</h1>
+            {% if about.subtitle %}
+              <p class="hero-subtitle">{{ about.subtitle }}</p>
+            {% endif %}
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#about" data-nav="anchor">О нас</a>
+              <a class="btn btn-outline" href="#news" data-nav="anchor">Новости</a>
+            </div>
+          </div>
+        </div>
+
+        {% if about.hero_image %}
+          <img class="hero-image" src="{{ about.hero_image.url }}" alt="">
+        {% else %}
+          <div class="hero-placeholder" aria-hidden="true"></div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="intro">
+        <h2 class="intro-title">Движение Первых — пространство для диалога и роста</h2>
+        <p class="intro-text">Здесь можно запускать школьные инициативы, участвовать в событиях и каждый день становиться увереннее в себе.</p>
+      </div>
+
+      {% if features %}
+        <div class="feature-grid" aria-label="Ключевые возможности">
+          {% for f in features %}
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true" data-icon="{{ f.icon }}">
+                <svg viewBox="0 0 24 24" fill="none">
+                  {% if f.icon == "community" %}
+                    <path d="M7 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M17 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M2.5 20a5 5 0 0 1 9 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M12.5 20a5 5 0 0 1 9 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  {% elif f.icon == "projects" %}
+                    <path d="M12 2l2.2 6.2L21 10l-6 3.7L16.8 21 12 16.9 7.2 21 9 13.7 3 10l6.8-1.8L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  {% elif f.icon == "growth" %}
+                    <path d="M4 15l5-5 4 4 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20 7v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  {% elif f.icon == "practices" %}
+                    <path d="M4 4h16v16H4V4Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M7 8h10M7 12h10M7 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  {% else %}
+                    <path d="M12 21s-7-4.6-7-10A4 4 0 0 1 12 8a4 4 0 0 1 7 3c0 5.4-7 10-7 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M9.5 12.5l1.8 1.8 3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  {% endif %}
+                </svg>
+              </div>
+              <div class="feature-body">
+                <div class="feature-title">{{ f.title }}</div>
+                <div class="feature-text">{{ f.description }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="about">
+        <div class="about-content">
+          <div class="prose">{{ about.content|linebreaks }}</div>
+          <div class="about-meta">
+            <a class="chip" href="{{ external_vk_url }}" target="_blank" rel="noopener noreferrer">Наша группа VK</a>
+            <a class="chip chip-accent" href="{{ external_wzmn_url }}" target="_blank" rel="noopener noreferrer">Сайт «Вжухман»</a>
+          </div>
+        </div>
+        <div class="about-side">
+          {% if stats %}
+            <div class="metrics" aria-label="Метрики движения">
+              {% for m in stats %}
+                <div class="metric">
+                  <div class="metric-value">{{ m.value }}</div>
+                  <div class="metric-label">{{ m.label }}</div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          <div class="note">
+            Если ты в деле — будь первым.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="news">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Последние новости</h2>
+        <p class="section-lead">Обновляется из VK автоматически. Если VK временно недоступен — показываем уже сохранённые записи.</p>
+      </div>
+
+      {% if news %}
+        <div class="news-grid">
+          {% for post in news %}
+            <article class="news-card">
+              <div class="news-media">
+                {% if post.image_url %}
+                  <img class="news-image" src="{{ post.image_url }}" alt="">
+                  {% if post.attachment_type == "video" %}
+                    <div class="news-play" aria-hidden="true"></div>
+                  {% endif %}
+                {% else %}
+                  <div class="news-fallback" aria-hidden="true"></div>
+                {% endif %}
+              </div>
+              <div class="news-body">
+                <div class="news-date">{{ post.post_date|date:"d.m.Y" }}</div>
+                <div class="news-text">
+                  {% if post.short_text %}
+                    {{ post.short_text }}
+                  {% else %}
+                    Без текста
+                  {% endif %}
+                </div>
+                <div class="news-actions">
+                  <a class="btn btn-sm" href="{{ post.post_url }}" target="_blank" rel="noopener noreferrer">Подробнее</a>
+                  {% if post.video_url %}
+                    <a class="btn btn-sm btn-ghost" href="{{ post.video_url }}" target="_blank" rel="noopener noreferrer">Видео</a>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty">
+          <div class="empty-title">Пока нет новостей</div>
+          <div class="empty-text">Запустите импорт из VK или добавьте записи позже.</div>
+          <a class="btn btn-primary" href="{{ external_vk_url }}" target="_blank" rel="noopener noreferrer">Открыть VK</a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

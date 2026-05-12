@@ -17,12 +17,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">Перейти к содержимому</a>
 
-    <header class="site-header" id="top">
+    <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="На главную">
+        <a class="brand" href="#top" aria-label="На главную" data-nav="anchor">
           <span class="brand-mark" aria-hidden="true"></span>
           <span class="brand-text">Первые</span>
         </a>
@@ -49,6 +49,7 @@
         <div class="footer-left">
           <div class="footer-title">{{ site_name }}</div>
           <div class="footer-note">Новости берутся из VK: <a href="{{ external_vk_url }}" target="_blank" rel="noopener noreferrer">vk.com/bpzbk</a></div>
+          <div class="footer-note">Помощь в создании сайта: <a href="https://t.me/beastmark441" target="_blank" rel="noopener noreferrer">@beastmark441</a></div>
         </div>
         <div class="footer-right">
           <a class="footer-link" href="#top" data-nav="anchor">Наверх</a>

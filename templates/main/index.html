@@ -10,6 +10,10 @@
             {% if about.subtitle %}
               <p class="hero-subtitle">{{ about.subtitle }}</p>
             {% endif %}
+            <div class="intro intro-hero">
+              <h2 class="intro-title">Движение Первых — пространство для диалога и роста</h2>
+              <p class="intro-text">Здесь можно запускать школьные инициативы, участвовать в событиях и каждый день становиться увереннее в себе.</p>
+            </div>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#about" data-nav="anchor">О нас</a>
               <a class="btn btn-outline" href="#news" data-nav="anchor">Новости</a>
@@ -28,11 +32,6 @@
 
   <section class="section" id="about">
     <div class="container">
-      <div class="intro">
-        <h2 class="intro-title">Движение Первых — пространство для диалога и роста</h2>
-        <p class="intro-text">Здесь можно запускать школьные инициативы, участвовать в событиях и каждый день становиться увереннее в себе.</p>
-      </div>
-
       {% if features %}
         <div class="feature-grid" aria-label="Ключевые возможности">
           {% for f in features %}
